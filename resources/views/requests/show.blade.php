@@ -63,7 +63,7 @@
             <h2 class="text-sm font-semibold text-ink">Move request</h2>
             @if($req->currentState->is_final)
                 <p class="mt-3 text-sm text-muted">This request is in a final state. It cannot move any further.</p>
-            @endif
+            @else
             <form method="POST" action="{{ route('requests.transition', $req) }}" class="mt-4 space-y-4">
                 @csrf
                 <input type="hidden" name="expected_state_id" value="{{ $req->current_state_id }}">
@@ -90,6 +90,7 @@
                 <button class="w-full rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-ink">Move request</button>
                 <p class="text-xs text-muted">Moves outside the workflow are listed so you can see the guard work: the server refuses them and nothing changes.</p>
             </form>
+            @endif
         </section>
         @endcan
 

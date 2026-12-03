@@ -28,6 +28,7 @@
         transitions: @json(array_values($oldTransitions), JSON_HEX_APOS),
         initial: {{ (int) old("initial", 0) }},
         colors: @json($colors),
+        colorLabels: {slate: "Muted", sky: "Sky", amber: "Amber", emerald: "Green", rose: "Red", violet: "Navy"},
         addState() { this.states.push({name: "", color: "slate", is_final: false}) },
         removeState(i) {
             if (this.states.length <= 2) return;
@@ -63,7 +64,7 @@
                 <div class="flex flex-wrap items-center gap-3 rounded-lg border border-line px-3 py-2">
                     <input :name="`states[${i}][name]`" x-model="s.name" required maxlength="80" placeholder="State name" class="w-48 rounded-lg border border-line px-3 py-1.5 text-sm">
                     <select :name="`states[${i}][color]`" x-model="s.color" class="rounded-lg border border-line bg-white px-2 py-1.5 text-sm">
-                        <template x-for="c in colors"><option :value="c" x-text="c"></option></template>
+                        <template x-for="c in colors"><option :value="c" :selected="c === s.color" x-text="colorLabels[c] ?? c"></option></template>
                     </select>
                     <label class="flex items-center gap-1.5 text-sm text-body"><input type="radio" name="initial" :value="i" x-model.number="initial"> Start</label>
                     <label class="flex items-center gap-1.5 text-sm text-body">
