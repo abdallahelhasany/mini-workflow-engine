@@ -10,16 +10,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {theme: {extend: {colors: {
-            brand: {DEFAULT: '#3368A0', ink: '#22456B'}, ink: '#22456B', sky: '#66A3BF', mist: '#C8DFDB', cream: '#F2EFE7',
-            surface: '#FFFFFF', body: '#1C2B38', muted: '#5C6B78', line: '#E3DDD0', danger: '#A8453C', warn: '#B07A2A', ok: '#4E7F63'
+            brand: {DEFAULT: '#2E343A', ink: '#1A1E22'}, ink: '#1A1E22', sky: '#7C848C', mist: '#E7E7E3', cream: '#F4F4F2',
+            surface: '#FFFFFF', body: '#1B1E21', muted: '#6B7075', line: '#E1E1DD', danger: '#A8453C', warn: '#B07A2A', ok: '#4E7F63'
         }, fontFamily: {sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']}}}};
     </script>
     <style>[x-cloak]{display:none!important}body{font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:14px;letter-spacing:0}
         table{font-variant-numeric:tabular-nums} h1{letter-spacing:-0.01em}
-        input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 2px rgba(51,104,160,.35);border-color:#3368A0}
-        ::selection{background:#C8DFDB}
+        input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 2px rgba(150, 66, 44, .35);border-color:#2E343A}
+        ::selection{background:#E7E7E3}
         html,body{overflow-x:hidden}
-        @media (max-width:639px){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important;min-height:44px}button,a.rounded-lg.px-4{min-height:44px;display:inline-flex;align-items:center;justify-content:center}input[type=checkbox],input[type=radio]{width:1.25rem;height:1.25rem}h1{overflow-wrap:anywhere}}</style>
+        @media (max-width:639px){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important;min-height:44px}button,a.rounded-lg.px-4{min-height:44px;display:inline-flex;align-items:center;justify-content:center}input[type=checkbox],input[type=radio]{width:1.25rem;height:1.25rem}h1{overflow-wrap:anywhere}}h1,h2,h3{font-family:'DM Sans',Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-0.01em}
+        ::selection{background:#E7E7E3}</style>
 </head>
 <body class="h-full text-ink antialiased">
 <div class="min-h-full">
