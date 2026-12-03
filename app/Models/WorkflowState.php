@@ -31,12 +31,12 @@ class WorkflowState extends Model
     public function badgeClasses(): string
     {
         return match ($this->color) {
-            'sky' => 'bg-sky-50 text-sky-700 ring-sky-600/20',
-            'amber' => 'bg-amber-50 text-amber-800 ring-amber-600/20',
-            'emerald' => 'bg-emerald-50 text-emerald-700 ring-emerald-600/20',
-            'rose' => 'bg-rose-50 text-rose-700 ring-rose-600/20',
-            'violet' => 'bg-violet-50 text-violet-700 ring-violet-600/20',
-            default => 'bg-slate-100 text-slate-700 ring-slate-500/20',
+            'sky' => 'bg-sky/15 text-ink',
+            'amber' => 'bg-warn/10 text-warn',
+            'emerald' => 'bg-ok/10 text-ok',
+            'rose' => 'bg-danger/10 text-danger',
+            'violet' => 'bg-brand/10 text-brand',
+            default => 'bg-muted/10 text-muted',
         };
     }
 }
