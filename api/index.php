@@ -15,6 +15,27 @@ if (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https') {
     $_SERVER['SERVER_PORT'] = 443;
 }
 
+// Serverless defaults. vercel.json "env" is ignored by git-triggered deployments,
+// so set them here too; real environment variables still win.
+foreach ([
+    'APP_ENV' => 'production',
+    'APP_DEBUG' => 'false',
+    'LOG_CHANNEL' => 'stderr',
+    'SESSION_DRIVER' => 'cookie',
+    'CACHE_STORE' => 'array',
+    'QUEUE_CONNECTION' => 'sync',
+    'APP_MAINTENANCE_DRIVER' => 'file',
+    'DB_CONNECTION' => 'sqlite',
+    'DB_DATABASE' => '/tmp/database.sqlite',
+    'VIEW_COMPILED_PATH' => '/tmp/storage/framework/views',
+    'SESSION_SECURE_COOKIE' => 'true',
+] as $k => $v) {
+    if (getenv($k) === false && !isset($_SERVER[$k])) {
+        putenv("$k=$v");
+        $_ENV[$k] = $_SERVER[$k] = $v;
+    }
+}
+
 @mkdir('/tmp/vercel-bootstrap/cache', 0755, true);
 @mkdir('/tmp/storage/framework/views', 0755, true);
 @mkdir('/tmp/storage/framework/cache', 0755, true);
