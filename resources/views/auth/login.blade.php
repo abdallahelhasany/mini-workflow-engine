@@ -4,7 +4,7 @@
 <div class="mx-auto mt-16 max-w-sm">
     <h1 class="text-2xl font-semibold tracking-tight text-ink">Sign in to Flowdesk</h1>
     <p class="mt-1 text-sm text-muted">Track requests through the workflows your team defines.</p>
-    <form method="POST" action="{{ route('login') }}" class="mt-6 space-y-4 rounded-xl border border-line bg-white p-6">
+    <form method="POST" action="{{ route('login') }}" class="mt-6 space-y-4 rounded-xl border border-line bg-white p-4 sm:p-6">
         @csrf
         <div>
             <label for="email" class="block text-sm font-medium text-body">Email</label>

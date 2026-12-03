@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Workflows')
 @section('content')
-<div class="flex items-end justify-between">
+<div class="flex flex-wrap items-end justify-between gap-3">
     <div>
         <h1 class="text-2xl font-semibold tracking-tight text-ink">Workflows</h1>
         <p class="mt-1 text-sm text-muted">States and the transitions allowed between them.</p>

@@ -13,26 +13,26 @@
 <div class="mt-3 flex flex-wrap items-start justify-between gap-4">
     <div>
         <p class="font-mono text-xs text-muted">{{ $req->reference }} · {{ $req->workflow->name }}</p>
-        <h1 class="mt-1 text-2xl font-semibold tracking-tight text-ink">{{ $req->title }}</h1>
+        <h1 class="mt-1 break-words text-2xl font-semibold tracking-tight text-ink">{{ $req->title }}</h1>
         <p class="mt-2 text-sm text-muted">Opened by {{ $req->creator->name }} on {{ $req->created_at->format('M j, Y') }}</p>
     </div>
-    <div class="text-right">
+    <div class="sm:text-right">
         <p class="text-xs text-muted">Current state</p>
         <div class="mt-1">@include('partials.state-badge', ['state' => $req->currentState])</div>
         @if($req->currentState->is_final)<p class="mt-1 text-xs text-muted">Final state</p>@endif
     </div>
 </div>
 
-<div class="mt-8 grid gap-8 lg:grid-cols-3">
-    <div class="space-y-8 lg:col-span-2">
+<div class="mt-6 grid gap-6 sm:mt-8 sm:gap-8 lg:grid-cols-3">
+    <div class="min-w-0 space-y-6 sm:space-y-8 lg:col-span-2">
         @if($req->description)
-        <section class="rounded-xl border border-line bg-white p-6">
+        <section class="rounded-xl border border-line bg-white p-4 sm:p-6">
             <h2 class="text-sm font-semibold text-ink">Details</h2>
-            <p class="mt-2 whitespace-pre-line text-sm leading-relaxed text-body">{{ $req->description }}</p>
+            <p class="mt-2 whitespace-pre-line break-words text-sm leading-relaxed text-body">{{ $req->description }}</p>
         </section>
         @endif
 
-        <section class="rounded-xl border border-line bg-white p-6">
+        <section class="rounded-xl border border-line bg-white p-4 sm:p-6">
             <h2 class="text-sm font-semibold text-ink">Timeline</h2>
             <ol class="mt-5" id="timeline">
                 @foreach($req->logs->reverse() as $log)
@@ -50,7 +50,7 @@
                         <time class="text-xs text-muted" datetime="{{ $log->created_at->toIso8601String() }}" title="{{ $log->created_at }}">{{ $log->created_at->format('M j, Y · H:i T') }}</time>
                     </div>
                     <p class="mt-0.5 text-xs text-muted">by {{ $log->actor_name }} · step {{ $log->sequence }}</p>
-                    @if($log->comment)<p class="mt-2 rounded-lg bg-mist/30 px-3 py-2 text-sm text-body">{{ $log->comment }}</p>@endif
+                    @if($log->comment)<p class="mt-2 break-words rounded-lg bg-mist/30 px-3 py-2 text-sm text-body">{{ $log->comment }}</p>@endif
                 </li>
                 @endforeach
             </ol>
@@ -59,7 +59,7 @@
 
     <aside class="space-y-6">
         @can('transition', $req)
-        <section class="rounded-xl border border-line bg-white p-6">
+        <section class="rounded-xl border border-line bg-white p-4 sm:p-6">
             <h2 class="text-sm font-semibold text-ink">Move request</h2>
             @if($req->currentState->is_final)
                 <p class="mt-3 text-sm text-muted">This request is in a final state. It cannot move any further.</p>
@@ -94,7 +94,7 @@
         </section>
         @endcan
 
-        <section class="rounded-xl border border-line bg-white p-6">
+        <section class="rounded-xl border border-line bg-white p-4 sm:p-6">
             <h2 class="text-sm font-semibold text-ink">Workflow</h2>
             <a href="{{ route('workflows.show', $req->workflow) }}" class="mt-1 block text-sm text-brand hover:underline">{{ $req->workflow->name }}</a>
             <div class="mt-3 flex flex-wrap gap-1.5">@foreach($req->workflow->states as $s)@include('partials.state-badge', ['state' => $s])@endforeach</div>

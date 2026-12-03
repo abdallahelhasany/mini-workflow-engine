@@ -22,7 +22,7 @@
 </div>
 @endif
 
-<form method="POST" action="{{ route('workflows.store') }}" class="mt-6 space-y-8"
+<form method="POST" action="{{ route('workflows.store') }}" class="mt-6 space-y-6 sm:space-y-8"
       x-data='{
         states: @json(array_values($oldStates), JSON_HEX_APOS),
         transitions: @json(array_values($oldTransitions), JSON_HEX_APOS),
@@ -40,7 +40,7 @@
         addTransition() { this.transitions.push({from: 0, to: Math.min(1, this.states.length - 1), label: "", requires_comment: false}) },
       }'>
     @csrf
-    <section class="max-w-2xl space-y-4 rounded-xl border border-line bg-white p-6">
+    <section class="max-w-2xl space-y-4 rounded-xl border border-line bg-white p-4 sm:p-6">
         <div>
             <label for="name" class="block text-sm font-medium text-body">Name</label>
             <input id="name" name="name" value="{{ old('name') }}" required maxlength="120" class="mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/35">
@@ -51,8 +51,8 @@
         </div>
     </section>
 
-    <section class="rounded-xl border border-line bg-white p-6">
-        <div class="flex items-center justify-between">
+    <section class="rounded-xl border border-line bg-white p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
                 <h2 class="text-sm font-semibold text-ink">States</h2>
                 <p class="text-xs text-muted">Pick one starting state and at least one final state.</p>
@@ -62,7 +62,7 @@
         <div class="mt-4 space-y-2">
             <template x-for="(s, i) in states" :key="i">
                 <div class="flex flex-wrap items-center gap-3 rounded-lg border border-line px-3 py-2">
-                    <input :name="`states[${i}][name]`" x-model="s.name" required maxlength="80" placeholder="State name" class="w-48 rounded-lg border border-line px-3 py-1.5 text-sm">
+                    <input :name="`states[${i}][name]`" x-model="s.name" required maxlength="80" placeholder="State name" class="w-full rounded-lg sm:w-48 border border-line px-3 py-1.5 text-sm">
                     <select :name="`states[${i}][color]`" x-model="s.color" class="rounded-lg border border-line bg-white px-2 py-1.5 text-sm">
                         <template x-for="c in colors"><option :value="c" :selected="c === s.color" x-text="colorLabels[c] ?? c"></option></template>
                     </select>
@@ -77,8 +77,8 @@
         </div>
     </section>
 
-    <section class="rounded-xl border border-line bg-white p-6">
-        <div class="flex items-center justify-between">
+    <section class="rounded-xl border border-line bg-white p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
                 <h2 class="text-sm font-semibold text-ink">Allowed transitions</h2>
                 <p class="text-xs text-muted">Anything not listed here is refused.</p>
@@ -95,7 +95,7 @@
                     <select :name="`transitions[${i}][to]`" x-model.number="t.to" class="rounded-lg border border-line bg-white px-2 py-1.5 text-sm">
                         <template x-for="(s, si) in states"><option :value="si" x-text="s.name || `State ${si + 1}`" :selected="si == t.to"></option></template>
                     </select>
-                    <input :name="`transitions[${i}][label]`" x-model="t.label" required maxlength="80" placeholder="Action label, e.g. Approve" class="w-52 rounded-lg border border-line px-3 py-1.5 text-sm">
+                    <input :name="`transitions[${i}][label]`" x-model="t.label" required maxlength="80" placeholder="Action label, e.g. Approve" class="w-full rounded-lg sm:w-52 border border-line px-3 py-1.5 text-sm">
                     <label class="flex items-center gap-1.5 text-sm text-body">
                         <input type="hidden" :name="`transitions[${i}][requires_comment]`" value="0">
                         <input type="checkbox" :name="`transitions[${i}][requires_comment]`" value="1" x-model="t.requires_comment"> Comment required

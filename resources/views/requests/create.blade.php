@@ -3,7 +3,7 @@
 @section('content')
 <a href="{{ route('requests.index') }}" class="text-sm text-muted hover:text-ink">← Requests</a>
 <h1 class="mt-2 text-2xl font-semibold tracking-tight text-ink">New request</h1>
-<form method="POST" action="{{ route('requests.store') }}" class="mt-6 max-w-2xl space-y-5 rounded-xl border border-line bg-white p-6">
+<form method="POST" action="{{ route('requests.store') }}" class="mt-6 max-w-2xl space-y-5 rounded-xl border border-line bg-white p-4 sm:p-6">
     @csrf
     <div>
         <label for="workflow_id" class="block text-sm font-medium text-body">Workflow</label>
